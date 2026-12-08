@@ -14,8 +14,8 @@ main,.wrap{max-width:1050px;margin:auto}
 main{padding:32px 24px 60px}
 h1{font-size:clamp(32px,5vw,54px);line-height:1.1;margin:12px 0}
 h2{margin-bottom:4px}
-section{margin-bottom:36px;scroll-margin-top:20px}
 p{margin:8px 0 20px}
+section{margin-bottom:36px;scroll-margin-top:20px}
 .eyebrow{letter-spacing:2px;font-size:12px;font-weight:700;color:#d4b97d}
 .arabic{font-size:25px;color:#d9e8de}
 .muted{color:#5b7068}
@@ -51,8 +51,13 @@ svg{display:block;width:100%;height:auto}
 
 <main>
 
-<div class="tag" id="libraryCount">COURSE LIBRARY · 4 FEATURED ACTIVITIES</div>
-<p class="muted">Choose an activity to practice Arabic with your mentor.</p>
+<div class="tag" id="libraryCount">
+COURSE LIBRARY · 4 FEATURED ACTIVITIES
+</div>
+
+<p class="muted">
+Choose an activity to practice Arabic with your mentor.
+</p>
 
 <nav id="courseNav">
 <a class="button" href="#lad420">LAD 420 · Jeddah</a>
@@ -69,11 +74,14 @@ svg{display:block;width:100%;height:auto}
 
 <div class="grid" id="c420">
 <article class="card">
+
 <div class="cover">🌊 🏘️</div>
+
 <div class="body">
 <div class="tag">INTEGRATED REVIEW</div>
 <h2>Your First Day in Jeddah</h2>
 <div class="meta">Saudi Hijazi Arabic · 45 minutes · Mentor-led</div>
+
 <p>Explore Jeddah, meet a colleague, order at a café and practice everyday Arabic.</p>
 
 <div class="topics">
@@ -86,6 +94,7 @@ svg{display:block;width:100%;height:auto}
 <a class="button" href="LAD420_First_Day_Jeddah.html">
 Start activity →
 </a>
+
 </div>
 </article>
 </div>
@@ -94,7 +103,7 @@ Start activity →
 <!-- LAD 421 -->
 
 <section id="lad421">
-<h2>LAD 421 — Arabic Express I, Part 2</h2>
+<h2>LAD 421</h2>
 <p class="muted">Greetings, introductions and formal communication</p>
 
 <div class="grid" id="c421">
@@ -107,7 +116,7 @@ Start activity →
 <div class="body">
 <div class="tag">INTEGRATED FINAL REVIEW</div>
 <h2>Your First Diplomatic Reception</h2>
-<div class="meta">Saudi Najdi Arabic · 45 minutes · Mentor-led · V1.1</div>
+<div class="meta">Saudi Arabic · 45 minutes · Mentor-led</div>
 
 <p>Attend a diplomatic reception in Riyadh, meet senior officials, introduce your family and navigate the city using Arabic.</p>
 
@@ -115,14 +124,15 @@ Start activity →
 <span>Formal Greetings</span>
 <span>Introductions</span>
 <span>Directions</span>
-<span>Phrase + Predicate</span>
+<span>Grammar</span>
 <span>Possessive Suffixes</span>
 <span>Numbers</span>
 </div>
 
-<a class="button" href="LAD421_Diplomatic_Reception_V1.1.html">
+<a class="button" href="LAD421_Diplomatic_Reception.html">
 Start activity →
 </a>
+
 </div>
 </article>
 </div>
@@ -174,6 +184,7 @@ RIYADH · SAUDI ARABIA
 <a class="button" href="Your_First_Assignment_in_Riyadh.html">
 Start activity →
 </a>
+
 </div>
 </article>
 </div>
@@ -189,11 +200,11 @@ Start activity →
 <article class="card">
 
 <div class="cover" style="background:#dce5ed">
-🚗 🏥
+🚗 🏙️
 </div>
 
 <div class="body">
-<div class="tag">SCENARIO-BASED REVIEW</div>
+<div class="tag">INTEGRATED FINAL REVIEW</div>
 <h2>An Unexpected Day in Riyadh</h2>
 <div class="meta">Saudi Arabic · Mentor-led</div>
 
@@ -209,6 +220,7 @@ Start activity →
 <a class="button" href="LAD424_An_Unexpected_Day_in_Riyadh.html">
 Start activity →
 </a>
+
 </div>
 </article>
 </div>
@@ -241,15 +253,14 @@ const response = await fetch(
 'https://api.github.com/repos/jjavara/LAD-422-/contents/'
 );
 
-if(!response.ok) throw new Error('Discovery unavailable');
+if(!response.ok) throw new Error();
 
 const files = await response.json();
 
 const known = new Set([
 'LAD420_First_Day_Jeddah.html',
-'Your_First_Assignment_in_Riyadh.html',
 'LAD421_Diplomatic_Reception.html',
-'LAD421_Diplomatic_Reception_V1.1.html',
+'Your_First_Assignment_in_Riyadh.html',
 'LAD424_An_Unexpected_Day_in_Riyadh.html'
 ]);
 
@@ -277,13 +288,12 @@ grid = document.createElement('div');
 grid.className = 'grid';
 grid.id = 'c' + course;
 
-section.append(heading, grid);
+section.append(heading,grid);
 status.before(section);
 
 }
 
-const section = document.getElementById('lad' + course);
-section.hidden = false;
+document.getElementById('lad' + course).hidden = false;
 
 const nav = document.getElementById('courseNav');
 
@@ -335,7 +345,7 @@ status.textContent = 'Activity library checked for new uploads.';
 }catch(error){
 
 status.textContent =
-'Automatic discovery unavailable. Featured activities remain accessible if their files have been uploaded.';
+'Automatic discovery unavailable. Featured activities remain accessible.';
 
 }
 
